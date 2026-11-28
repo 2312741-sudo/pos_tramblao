@@ -535,7 +535,7 @@ describe("báo cáo hàng hoá: bánh tách theo size", () => {
   it("mỗi size một dòng (tên kèm size, đơn giá cộng phụ thu); món không size giữ một dòng", () => {
     const bills = [
       { id: "s1", status: "PAID", closedAt: 1, items: [
-        { productId: 9, name: "Bánh Lăn Nướng", price: 15000, quantity: 2, selectedSize: "Nhỏ", sizeExtraPrice: 0 },
+        { productId: 9, name: "Bánh Lăn Nướng", price: 15000, quantity: 2, selectedSize: "Nhỏ", sizeExtraPrice: 0, selectedSugar: "100% đường", selectedIce: "100% đá" },
         { productId: 9, name: "Bánh Lăn Nướng", price: 15000, quantity: 1, selectedSize: "Lớn", sizeExtraPrice: 5000 },
         { productId: 3, name: "Trà Olong", price: 30000, quantity: 1 },
       ] },

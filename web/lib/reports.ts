@@ -1071,11 +1071,13 @@ export function calculateCategoryReport(
  * đồ uống (đã bỏ chọn size; dữ liệu cũ có size vẫn gộp) hoặc món không size → "".
  * Bản Dart song song: ReportCalculator.calculateProductReport (app_flutter/lib/core/reports/report_calculator.dart).
  */
-export function reportSizeOf(it: { selectedSize?: unknown; selectedSugar?: unknown; selectedIce?: unknown; category?: unknown }, category?: string): string {
+export function reportSizeOf(it: { selectedSize?: unknown; category?: unknown }, category?: string): string {
   const size = typeof it.selectedSize === "string" ? it.selectedSize.trim() : "";
   if (!size) return "";
   const cat = category ?? (typeof it.category === "string" ? it.category : "");
-  const drink = isDrinkProduct({ category: cat }) || !!String(it.selectedSugar ?? "").trim() || !!String(it.selectedIce ?? "").trim();
+  // Nhận diện đồ uống CHỈ theo nhóm hàng: bản app cũ tự gắn "100% đường / đá" cho cả bánh có size,
+  // nên không dùng đường/đá để đoán (nếu dùng, bánh sẽ không được tách theo size).
+  const drink = isDrinkProduct({ category: cat });
   return drink ? "" : size;
 }
 

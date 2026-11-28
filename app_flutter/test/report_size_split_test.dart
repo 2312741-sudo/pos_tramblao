@@ -15,7 +15,7 @@ void main() {
       BillModel.fromMap({
         'billCode': 'HD-1', 'status': 'PAID', 'closedAt': 1000, 'finalAmount': 0, 'subTotal': 0,
         'items': [
-          {'productId': 9, 'name': 'Bánh Lăn Nướng', 'price': 15000, 'quantity': 2, 'selectedSize': 'Nhỏ', 'sizeExtraPrice': 0},
+          {'productId': 9, 'name': 'Bánh Lăn Nướng', 'price': 15000, 'quantity': 2, 'selectedSize': 'Nhỏ', 'sizeExtraPrice': 0, 'selectedSugar': '100% đường', 'selectedIce': '100% đá'},
           {'productId': 9, 'name': 'Bánh Lăn Nướng', 'price': 15000, 'quantity': 1, 'selectedSize': 'Lớn', 'sizeExtraPrice': 5000},
           {'productId': 5, 'name': 'Sinh tố bơ', 'price': 40000, 'quantity': 1, 'selectedSize': 'M', 'selectedSugar': '100% đường'},
         ],

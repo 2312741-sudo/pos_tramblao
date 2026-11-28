@@ -67,6 +67,17 @@ const CustomTooltip = ({ active, payload, label }: ChartTooltipProps) => {
 export default function DashboardPage() {
   const { historyData, tables: tablesData, onlineOrders, loading: ctxLoading, currentStoreCode, products } = useDashboardData();
   const toppingLookup = useMemo(() => buildToppingLookup(products), [products]);
+  // Nhóm hàng theo món trong thực đơn (dòng hóa đơn không lưu nhóm hàng) — để nhận ra đồ uống khi tách size
+  const categoryByProduct = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const p of products) {
+      if (p.category) {
+        m.set(`id:${String(p.id)}`, p.category);
+        if (p.name) m.set(`name:${p.name.trim().toLowerCase()}`, p.category);
+      }
+    }
+    return m;
+  }, [products]);
   const loading = ctxLoading && tablesData.length === 0;
 
   // Ngày kinh doanh: "hôm nay" bắt đầu từ giờ bắt đầu ngày của cửa hàng (Cài đặt cửa hàng)
@@ -122,7 +133,8 @@ export default function DashboardPage() {
         // Topping đếm riêng, không cộng vào món gốc
         for (const part of splitLineParts(item, toppingLookup)) {
           // Bánh có size: mỗi size một dòng (giống báo cáo hàng hoá)
-          const size = part.isTopping ? "" : reportSizeOf(item);
+          const cat = categoryByProduct.get(`id:${String(item.productId)}`) ?? categoryByProduct.get(`name:${String(item.name || "").trim().toLowerCase()}`) ?? "";
+          const size = part.isTopping ? "" : reportSizeOf(item, cat);
           const key = part.isTopping ? part.key : `${String(lineProductId(item.productId) ?? item.name)}${size ? `|size:${size.toLowerCase()}` : ""}`;
           if (!productCountMap[key]) {
             productCountMap[key] = { name: part.isTopping ? part.name : reportNameWithSize(part.name, size), count: 0, total: 0 };

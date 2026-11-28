@@ -617,10 +617,8 @@ class ReportCalculator {
         // Món KHÔNG phải đồ uống có size (vd. bánh Nhỏ / Lớn): mỗi size một dòng riêng, đơn giá gồm phụ thu size.
         // Đồ uống không còn chọn size; dữ liệu đồ uống cũ có size vẫn gộp một dòng (khớp web: reports.ts).
         final rawSize = it.selectedSize.trim();
-        final isDrink = (p?.hasIceSugarOptions ?? false) ||
-            ProductModel.isDrinkCategoryName(category) ||
-            it.selectedSugar.trim().isNotEmpty ||
-            it.selectedIce.trim().isNotEmpty;
+        // Nhận diện đồ uống CHỈ theo nhóm hàng: bản app cũ tự gắn "100% đường / đá" cho cả bánh có size.
+        final isDrink = ProductModel.isDrinkCategoryName(category);
         final size = (rawSize.isNotEmpty && !isDrink) ? rawSize : '';
         final basePrice = ((p != null && p.price > 0) ? p.price : it.price) + (size.isNotEmpty ? it.sizeExtraPrice : 0);
         // Gom theo mã món: món trùng trong thực đơn và món gọi làm topping cùng về một dòng
