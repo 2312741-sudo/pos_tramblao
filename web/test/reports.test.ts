@@ -564,3 +564,24 @@ describe("báo cáo hàng hoá: bánh tách theo size", () => {
     expect(rows[0].quantity).toBe(3);
   });
 });
+
+describe("báo cáo cuối ngày (web admin): tab Hàng hoá tách bánh theo size", () => {
+  it("dòng hóa đơn không có nhóm hàng, nhóm hàng lấy từ thực đơn; bánh có đường/đá cũ vẫn tách", () => {
+    const products = [
+      { id: "p9", name: "Bánh Lăn Nướng Phô Mai Chảy", price: 18000, category: "Bánh Lăn Nướng", unit: "Cái", sizes: { "Nhỏ": 0, "Lớn": 5000 } },
+      { id: "p2", name: "Trà Ô Long Chanh Đào", price: 20000, category: "Trà Ô Long", unit: "Ly" },
+    ];
+    const productsMap: Record<string, (typeof products)[number]> = {};
+    for (const p of products) { productsMap[p.id] = p; productsMap[p.name] = p; }
+    const bills = [
+      { id: "e1", status: "PAID", closedAt: 1, finalAmount: 0, items: [
+        { productId: "p9", name: "Bánh Lăn Nướng Phô Mai Chảy", price: 18000, quantity: 3, selectedSize: "Nhỏ", selectedSugar: "100% đường", selectedIce: "100% đá" },
+        { productId: "p9", name: "Bánh Lăn Nướng Phô Mai Chảy", price: 18000, quantity: 2, selectedSize: "Lớn", sizeExtraPrice: 5000, selectedSugar: "100% đường", selectedIce: "100% đá" },
+        { productId: "p2", name: "Trà Ô Long Chanh Đào", price: 20000, quantity: 1, selectedSize: "M", selectedSugar: "70% đường" },
+      ] },
+    ] as never;
+    const z = generateEndOfDayZReport(bills, [], [], productsMap as never);
+    const names = z.tab3_hangHoa.products.map((p) => p.productName).sort();
+    expect(names).toEqual(["Bánh Lăn Nướng Phô Mai Chảy (Lớn)", "Bánh Lăn Nướng Phô Mai Chảy (Nhỏ)", "Trà Ô Long Chanh Đào"]);
+  });
+});
